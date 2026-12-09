@@ -27,10 +27,10 @@
   "homepage": "https://autocatsol.com/ai.html",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ij8055563-wq/autocat-mcp.git"
+    "url": "git+https://github.com/ij8055563-wq/Autocat-mec.git"
   },
   "bugs": {
-    "url": "https://github.com/ij8055563-wq/autocat-mcp/issues"
+    "url": "https://github.com/ij8055563-wq/Autocat-mec/issues"
   },
   "type": "module",
   "bin": {

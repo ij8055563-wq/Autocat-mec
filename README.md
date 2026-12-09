@@ -86,7 +86,7 @@ Release-tarball form of the same line, which is how the `autocat-scan` CLI ships
 **Straight from this repository** (no npm publish needed, git required):
 
 ```json
-{ "mcpServers": { "autocat": { "command": "npx", "args": ["-y", "github:ij8055563-wq/autocat-mcp"] } } }
+{ "mcpServers": { "autocat": { "command": "npx", "args": ["-y", "github:ij8055563-wq/Autocat-mec"] } } }
 ```
 
 > Status: `autocat-mcp` is **not on the npm registry yet** (`npx autocat-mcp` answers 404), so the
