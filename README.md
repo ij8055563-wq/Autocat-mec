@@ -8,6 +8,7 @@ and 50 decoded Solana errors with fixes.
 Zero dependencies, no API key, no signup, no wallet. Read-only: it cannot sign, send or move
 anything.
 
+[![autocat-mcp MCP server](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec/badges/score.svg)](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec)
 [![release](https://img.shields.io/badge/release-mcp--v1.0-2ea44f)](https://github.com/ij8055563-wq/auto-cat/releases)
 [![node](https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
