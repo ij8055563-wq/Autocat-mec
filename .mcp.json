@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "autocat": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:ij8055563-wq/Autocat-mec"]
+    }
+  }
+}

@@ -56,7 +56,44 @@ Every scan also returns a `structuredContent` object (mint, price, `authorities`
 
 ## Setup
 
-Node 18.17 or newer. That is the only requirement — the server has no dependencies to install.
+Node 18.17 or newer — or Deno 2, or Bun. That is the only requirement: the server has no
+dependencies to install.
+
+### One file, four clients — `.mcp.json`
+
+The repository root holds a `.mcp.json` in the portable `mcpServers` shape. Claude Code reads it as
+project scope, current VS Code reads it at the workspace root, and Cursor and Windsurf take the same
+one-block copy:
+
+```json
+{
+  "mcpServers": {
+    "autocat": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:ij8055563-wq/Autocat-mec"]
+    }
+  }
+}
+```
+
+It launches the server straight from GitHub, so there is no absolute path to edit and no npm publish
+to wait for. `npx -y github:ij8055563-wq/Autocat-mec` was driven through a full stdio handshake
+(`initialize` → `tools/list` → `tools/call`) on 2026-12-10 — the server answered `autocat-mcp 1.0.0`
+with its three tools. Point `args` at a local file instead if you prefer a checkout (see the runtime
+section below).
+
+| Client | File it reads |
+| --- | --- |
+| Claude Code | `.mcp.json` at the project root — this file |
+| VS Code (Copilot) | `.mcp.json` at the workspace root — this file |
+| Cursor | `~/.cursor/mcp.json`, or `.cursor/mcp.json` in the project |
+| Windsurf | `~/.codeium/windsurf/mcp_config.json` |
+| Claude Desktop | `claude_desktop_config.json` — per-OS path below |
+
+VS Code builds that still use the deprecated Local harness read `.vscode/mcp.json` with a `servers`
+key instead of `mcpServers`; the same entry works there as
+`{ "servers": { "autocat": { "type": "stdio", "command": "npx", "args": ["-y", "github:ij8055563-wq/Autocat-mec"] } } }`.
 
 ### Claude Desktop
 
@@ -125,6 +162,54 @@ node index.js --help
 AUTOCAT_MCP_DEBUG=1 node index.js   # protocol notes on stderr
 ```
 
+### Deno or Bun instead of Node
+
+Written for Node, and it runs unchanged on the other two runtimes: zero dependencies, and nothing
+beyond `fetch`, `node:fs` and `process.*` in the server itself (`node:readline` and `node:child_process`
+appear only in the tests). Measured 2026-12-10 on
+Linux x64 — Node 22.20.0, Deno 2.9.9, Bun 1.4.5: each ran the real handshake
+(`initialize` → `tools/list` → `tools/call`) and a live BONK scan.
+
+**Deno** ([deno.land](https://deno.land), from a checkout — `deno` cannot load the `data/` JSON from a
+remote module graph, so clone first):
+
+```bash
+deno run -A index.js              # MCP server over stdio
+deno run -A index.js --version    # autocat-mcp 1.0.0
+deno run -A index.js --tools      # the three tool definitions as JSON
+```
+
+Client block: `{ "command": "deno", "args": ["run", "-A", "/absolute/path/to/autocat-mcp/index.js"] }`
+
+Tighter flag set, if you would rather not hand out `-A` — this exact line served a live BONK scan:
+
+```bash
+deno run --allow-read --allow-env=AUTOCAT_MCP_DEBUG \
+  --allow-net=api.dexscreener.com,api.rugcheck.xyz,lite-api.jup.ag index.js
+```
+
+Tests under Deno: `deno test --allow-all test/` → **14 passed** (11 offline, 3 live).
+
+**Bun** ([bun.sh](https://bun.sh)):
+
+```bash
+bun index.js                                  # MCP server over stdio
+bun index.js --version                        # autocat-mcp 1.0.0
+bun x github:ij8055563-wq/Autocat-mec --version   # no checkout, no npm — autocat-mcp 1.0.0
+```
+
+Client blocks: `{ "command": "bun", "args": ["/absolute/path/to/autocat-mcp/index.js"] }` for a
+checkout, or `{ "command": "bun", "args": ["x", "github:ij8055563-wq/Autocat-mec"] }` to run it
+straight from GitHub. (`bun x github:…` answered `initialize` with `autocat-mcp 1.0.0` and listed the
+three tools.)
+
+**What does not work**, so you do not spend an hour on it: running the server from a URL, e.g.
+`deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js`. Deno fetches
+`index.js` and every `lib/*.js`, then stops at
+`TypeError: The URL must be of scheme file` on `data/scan-slugs.json` — the catalogues are read with
+`node:fs`, and there is no `https` reader. Use a checkout, or the `npx -y github:` / `bun x github:`
+form above.
+
 ## Try it without a client
 
 ```bash
@@ -139,6 +224,9 @@ printf '%s\n' \
 '{"jsonrpc":"2.0","id":3,"method":"tools/call","params":{"name":"scan_solana_token","arguments":{"token":"BONK"}}}' \
 | node index.js
 ```
+
+Swap `node index.js` for `deno run -A index.js` or `bun index.js` and the same pipe answers — both
+were run with it on 2026-12-10.
 
 Ask it in the chat, too:
 
@@ -205,6 +293,7 @@ lib/errors.js     matcher for 50 decoded Solana errors
 lib/tools-info.js the 176-tool catalogue, suites, CLI and widget snippets
 data/             errors.json · tools.json · scan-slugs.json (generated from the site)
 Dockerfile        node:22-alpine, no install step, CMD node index.js
+.mcp.json         portable client config — npx from GitHub, no path to edit
 glama.json        Glama registry metadata (maintainers)
 test/             offline.test.js · stdio.test.js · pipe.js · helpers.js
 ```
