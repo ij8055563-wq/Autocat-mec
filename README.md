@@ -59,6 +59,17 @@ Every scan also returns a `structuredContent` object (mint, price, `authorities`
 Node 18.17 or newer — or Deno 2, or Bun. That is the only requirement: the server has no
 dependencies to install.
 
+**No checkout, no npm, no path to edit** — with Deno installed, one line runs it from GitHub:
+
+```bash
+deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js --version
+# autocat-mcp 1.0.0 — drop --version to get the MCP server on stdio
+```
+
+The same URL in `args` gives any MCP client a server with no install step and no absolute path
+(see [Deno or Bun instead of Node](#deno-or-bun-instead-of-node) for the four-host `--allow-net`
+flag set that runs it without `-A`).
+
 ### One file, four clients — `.mcp.json`
 
 The repository root holds a `.mcp.json` in the portable `mcpServers` shape. Claude Code reads it as
@@ -165,30 +176,43 @@ AUTOCAT_MCP_DEBUG=1 node index.js   # protocol notes on stderr
 ### Deno or Bun instead of Node
 
 Written for Node, and it runs unchanged on the other two runtimes: zero dependencies, and nothing
-beyond `fetch`, `node:fs` and `process.*` in the server itself (`node:readline` and `node:child_process`
-appear only in the tests). Measured 2026-12-10 on
+beyond `fetch`, `node:fs` (only when the code itself is on disk) and `process.*` in the server
+itself (`node:readline` and `node:child_process` appear only in the tests). Measured 2026-12-10 on
 Linux x64 — Node 22.20.0, Deno 2.9.9, Bun 1.4.5: each ran the real handshake
 (`initialize` → `tools/list` → `tools/call`) and a live BONK scan.
 
-**Deno** ([deno.land](https://deno.land), from a checkout — `deno` cannot load the `data/` JSON from a
-remote module graph, so clone first):
+**Deno** ([deno.land](https://deno.land)) — from a checkout, or straight from GitHub with no clone
+and no npm:
 
 ```bash
+# no checkout, no npm: Deno fetches index.js and lib/*.js over https, and the
+# data/*.json catalogues come over fetch instead of node:fs
+deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js --version
+deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js   # MCP on stdio
+
+# from a checkout
 deno run -A index.js              # MCP server over stdio
 deno run -A index.js --version    # autocat-mcp 1.0.0
 deno run -A index.js --tools      # the three tool definitions as JSON
 ```
 
-Client block: `{ "command": "deno", "args": ["run", "-A", "/absolute/path/to/autocat-mcp/index.js"] }`
+Client block, no checkout — this exact block answered `initialize` → `tools/list` →
+`tools/call(scan_solana_token: "BONK")` with live BONK data on 2026-12-10:
 
-Tighter flag set, if you would rather not hand out `-A` — this exact line served a live BONK scan:
-
-```bash
-deno run --allow-read --allow-env=AUTOCAT_MCP_DEBUG \
-  --allow-net=api.dexscreener.com,api.rugcheck.xyz,lite-api.jup.ag index.js
+```json
+{ "command": "deno", "args": ["run", "--allow-net=raw.githubusercontent.com,api.dexscreener.com,api.rugcheck.xyz,lite-api.jup.ag", "https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js"] }
 ```
 
-Tests under Deno: `deno test --allow-all test/` → **14 passed** (11 offline, 3 live).
+Those four hosts are the whole flag set the URL form needs — three for the live feeds, and
+`raw.githubusercontent.com` for the `data/*.json` catalogues. Nothing is read from disk. From a
+checkout the same tight flags work with `--allow-read` added (or `--allow-env=AUTOCAT_MCP_DEBUG`
+if you want protocol notes on stderr):
+
+```bash
+deno run --allow-read --allow-net=api.dexscreener.com,api.rugcheck.xyz,lite-api.jup.ag index.js
+```
+
+Tests under Deno: `deno test --allow-all test/` → **15 passed** (12 offline, 3 live).
 
 **Bun** ([bun.sh](https://bun.sh)):
 
@@ -203,12 +227,10 @@ checkout, or `{ "command": "bun", "args": ["x", "github:ij8055563-wq/Autocat-mec
 straight from GitHub. (`bun x github:…` answered `initialize` with `autocat-mcp 1.0.0` and listed the
 three tools.)
 
-**What does not work**, so you do not spend an hour on it: running the server from a URL, e.g.
-`deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js`. Deno fetches
-`index.js` and every `lib/*.js`, then stops at
-`TypeError: The URL must be of scheme file` on `data/scan-slugs.json` — the catalogues are read with
-`node:fs`, and there is no `https` reader. Use a checkout, or the `npx -y github:` / `bun x github:`
-form above.
+**Note on older commits**: before 2026-12-10 a URL run stopped at
+`TypeError: The URL must be of scheme file` on `data/scan-slugs.json`, because the catalogues were
+read with `node:fs` and there is no `https` reader. `lib/load-json.js` now reads them with
+`readFileSync` on `file:` and `fetch` on `http(s):`, so pin `main` or any commit after that fix.
 
 ## Try it without a client
 

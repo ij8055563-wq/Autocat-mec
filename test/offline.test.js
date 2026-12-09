@@ -26,6 +26,37 @@ test('error catalogue is complete and consistent', () => {
   assert.ok(slugs.has('blockhash-not-found-expired'));
 });
 
+test('the JSON loader reads from disk, and over fetch when the module came from a URL', async () => {
+  const { loadJson } = await import('../lib/load-json.js');
+
+  // file: — a checkout or an npm install.
+  const fromDisk = await loadJson(new URL('../lib/errors.js', import.meta.url).href, '../data/errors.json');
+  assert.deepEqual(fromDisk, CATALOG);
+
+  // https: — `deno run https://raw.githubusercontent.com/…/index.js`, where the
+  // module graph is the web and readFileSync would throw "must be of scheme file".
+  const originalFetch = globalThis.fetch;
+  let asked = null;
+  try {
+    globalThis.fetch = async (url) => {
+      asked = String(url);
+      return new Response(JSON.stringify({ hello: 'url' }), { status: 200 });
+    };
+    const overHttp = await loadJson('https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/lib/errors.js', '../data/errors.json');
+    assert.deepEqual(overHttp, { hello: 'url' });
+    assert.equal(asked, 'https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/data/errors.json');
+
+    // A missing catalogue is a loud error, not a silently empty one.
+    globalThis.fetch = async () => new Response('nope', { status: 404 });
+    await assert.rejects(
+      () => loadJson('https://example.com/main/lib/errors.js', '../data/errors.json'),
+      /HTTP 404/,
+    );
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});
+
 test('the error matcher finds the right page for real log lines', () => {
   const cases = [
     ['Program log: Error: Custom program error: 0x1', 'custom-program-error-0x1'],

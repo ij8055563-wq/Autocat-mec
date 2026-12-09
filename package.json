@@ -41,6 +41,7 @@
     "index.js",
     "lib/",
     "data/",
+    ".mcp.json",
     "README.md",
     "LICENSE"
   ],

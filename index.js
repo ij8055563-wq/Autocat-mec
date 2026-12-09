@@ -41,7 +41,17 @@ if (has('--tools')) {
   process.exit(0);
 }
 
-const debug = has('--debug') || process.env.AUTOCAT_MCP_DEBUG === '1';
+// A runtime that was started with --allow-net only (the URL one-liner in the
+// README) refuses env reads by throwing; that must not take the server down.
+const envDebug = (() => {
+  try {
+    return process.env.AUTOCAT_MCP_DEBUG === '1';
+  } catch {
+    return false;
+  }
+})();
+
+const debug = has('--debug') || envDebug;
 
 startStdioServer({ debug });
 
