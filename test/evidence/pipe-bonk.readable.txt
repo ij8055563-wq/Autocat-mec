@@ -1,0 +1,33 @@
+initialize  autocat-mcp 1.0.0 · protocol 2025-06-18
+tools/list  scan_solana_token, get_autocat_tools_info, check_solana_error_hint
+tools/call  scan_solana_token("BONK")
+
+Bonk  [Jupiter-verified]
+mint DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+resolved from “ticker search”
+
+PRICE & MARKET
+  price             $0.0000019   -1.58% 24h  · +0.37% 1h
+  market cap        $167.27M
+  liquidity         $661.7K across 30 pairs (meteora, orca, raydium)
+  24h volume        $513.9K
+  holders           2,129,463
+
+CONTRACT SAFETY
+  mint authority    revoked ✓
+  freeze authority  revoked ✓
+  LP locked         21.1%
+  top holder        10.40%
+  token program     SPL Token
+
+RISK (RugCheck)
+  risk score        7/100  ·  LOW RISK
+  ⚠ Mutable metadata — Token metadata can be changed by the owner
+
+LINKS
+  full 176-tool report https://autocatsol.com/ai.html
+  Bonk scan page       https://autocatsol.com/scan/bonk.html
+  chart                https://dexscreener.com/solana/31p1hptjhfo6zd8obqkfutnxqkggpyi7yceafsykw777
+  rugcheck             https://rugcheck.xyz/tokens/DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263
+
+Read-only public data: DexScreener · RugCheck · Jupiter. Free, no API key, no wallet. Not financial advice.

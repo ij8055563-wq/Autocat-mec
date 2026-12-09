@@ -1,0 +1,206 @@
+{
+ "total": 176,
+ "breakdown": {
+  "botCommands": 26,
+  "botCommandsWithCard": 24,
+  "browserDesks": 152
+ },
+ "suites": [
+  {
+   "id": 0,
+   "name": "🔬 Token Forensics Lab",
+   "desc": "Age, holder spread and every authority in one read.",
+   "tools": [
+    "Token Age Decay",
+    "Holder Gini Coeff",
+    "Top-1/5/20 Ratio",
+    "Mint Authority Risk",
+    "Freeze Authority Risk",
+    "Metadata Mutability",
+    "Update Authority Check",
+    "Supply Burn %",
+    "Decimal Precision Check",
+    "Symbol Collision Risk"
+   ]
+  },
+  {
+   "id": 1,
+   "name": "💧 Liquidity & Pool Depth Lab",
+   "desc": "What the pool absorbs, and what your exit really costs.",
+   "tools": [
+    "Liq / MCAP Ratio",
+    "$250 / $1k / $2.5k / $10k Impact",
+    "Pool Reserve Balance",
+    "LP / FDV Cushion",
+    "Virtual vs Real Reserve",
+    "Quote Asset Share",
+    "Pool Count Fragmentation",
+    "Thin Pool Alert",
+    "Depth Recovery Score",
+    "Exit Capacity $"
+   ]
+  },
+  {
+   "id": 2,
+   "name": "📈 Momentum & Volume Lab",
+   "desc": "Velocity, flow and the first sign of exhaustion.",
+   "tools": [
+    "5m / 1h / 6h / 24h Velocity",
+    "Volume / MCAP Turnover",
+    "Buy / Sell Tx Ratio",
+    "Buy / Sell Dollar Delta",
+    "Avg Trade Size",
+    "Micro-Tx Ratio",
+    "Momentum Acceleration",
+    "Exhaustion Index",
+    "Breakout Confirmation",
+    "Pullback Depth"
+   ]
+  },
+  {
+   "id": 3,
+   "name": "🐋 Whale & Wallet Behaviour Lab",
+   "desc": "Who is buying large, who is leaving, and how fast.",
+   "tools": [
+    "Whale Entry Size",
+    "Whale Exit Pace",
+    "Net Whale Flow",
+    "Retail vs Whale Split",
+    "Wallet Concentration Delta",
+    "Fresh Wallet Share",
+    "Dormant Reactivation",
+    "Repeat Buyer Ratio",
+    "Flip Duration Est",
+    "Conviction Index"
+   ]
+  },
+  {
+   "id": 4,
+   "name": "🛡️ Security & Contract Guard",
+   "desc": "Mint, freeze, Token-2022 and the sell path.",
+   "tools": [
+    "Token-2022 Flag",
+    "Transfer Fee Bps",
+    "Permanent Delegate",
+    "Non-Transferable",
+    "Default Frozen",
+    "Close Authority",
+    "Honeypot Sell-Path",
+    "Slippage Trap Risk",
+    "Rug Composite Score",
+    "Safe-Entry Gate"
+   ]
+  },
+  {
+   "id": 5,
+   "name": "🧮 Trading & Execution Math",
+   "desc": "Position size, stops, ladders and real cost.",
+   "tools": [
+    "Kelly Position Size",
+    "Risk-Reward Ratio",
+    "Stop-Loss Price",
+    "Take-Profit Ladder",
+    "Breakeven After Fees",
+    "Impermanent Loss Est",
+    "DCA Avg Entry",
+    "Partial Exit Remaining",
+    "Max Safe Order $",
+    "Priority Fee Impact %"
+   ]
+  },
+  {
+   "id": 6,
+   "name": "🎯 Valuation & MCAP Targets",
+   "desc": "Multiples, peer caps and the dilution ahead.",
+   "tools": [
+    "FDV vs MCAP Gap",
+    "2x/5x/10x/50x/100x Targets",
+    "Target vs BONK %",
+    "Target vs WIF %",
+    "Target vs POPCAT %",
+    "Bonding Progress %",
+    "Graduation MCAP Gap",
+    "Supply Per $100",
+    "Dilution Per Year",
+    "Fair Value Band"
+   ]
+  },
+  {
+   "id": 7,
+   "name": "⚡ Solana Network & Microstructure",
+   "desc": "TPS, slot health, fees and confirm time.",
+   "tools": [
+    "Live TPS Gauge",
+    "Slot Time Health",
+    "Priority Fee Normal/Fast/Turbo",
+    "200k CU Cost $",
+    "Congestion Multiplier",
+    "Jito Tip Benchmark",
+    "Block Density Score",
+    "RPC Latency Check",
+    "Confirm Window Est",
+    "Network Load Grade"
+   ]
+  },
+  {
+   "id": 8,
+   "name": "🧯 Portfolio & Risk Control",
+   "desc": "Drawdown, heat, beta and exit cost in one panel.",
+   "tools": [
+    "Max Drawdown Budget",
+    "Portfolio Heat %",
+    "Correlation to SOL",
+    "Beta-Adjusted Size",
+    "Volatility Band (ATR%)",
+    "Sharpe Proxy",
+    "VaR 95% Est",
+    "Exposure Cap Check",
+    "Rebalance Delta",
+    "Emergency Exit Cost"
+   ]
+  },
+  {
+   "id": 9,
+   "name": "📤 Export, Alerts & Benchmarks",
+   "desc": "Snapshots, alert levels, peer rank and a desk grade.",
+   "tools": [
+    "JSON Snapshot",
+    "Markdown Brief",
+    "CSV Metrics Row",
+    "Shareable Summary Card",
+    "Price Alert Threshold",
+    "Volume Spike Trigger",
+    "Whale Dump Trigger",
+    "Liq Drop Trigger",
+    "Peer Percentile Rank",
+    "Overall Desk Grade (A–F)"
+   ]
+  }
+ ],
+ "botCommands": [
+  "/price",
+  "/whale DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "/meta",
+  "/new",
+  "/rent <your wallet>",
+  "/call DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "/check DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "/analyze DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "/signal DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "/graduating",
+  "/trending",
+  "/compare DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263 D1UtZkqwNgo6nXzrxWqZAy3PSF64BsQE8hfbvH6gpump",
+  "/ask is it a good time to buy",
+  "/fear",
+  "/card DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+  "/raid jeets dumping",
+  "/meme human sleeps",
+  "/wallet <any wallet>",
+  "/calc 100",
+  "/alert 3000",
+  "/predict",
+  "/pnl",
+  "/news",
+  "/links"
+ ]
+}

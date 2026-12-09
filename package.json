@@ -1,0 +1,57 @@
+{
+  "name": "autocat-mcp",
+  "version": "1.0.0",
+  "description": "Free Solana MCP server for Claude Desktop, Cursor and Windsurf: token scan (price, liquidity, market cap, mint/freeze authority, RugCheck score), the autocatsol.com 176-tool suite, and 50 decoded Solana errors. Zero dependencies, no API key, no wallet, read-only.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "solana",
+    "claude",
+    "claude-desktop",
+    "cursor",
+    "windsurf",
+    "ai-agent",
+    "dexscreener",
+    "rugcheck",
+    "token-scanner",
+    "rug-check",
+    "memecoin",
+    "crypto",
+    "security",
+    "solana-token",
+    "autocat"
+  ],
+  "license": "MIT",
+  "author": "AutoCat <autocatsol.com>",
+  "homepage": "https://autocatsol.com/ai.html",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ij8055563-wq/autocat-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ij8055563-wq/autocat-mcp/issues"
+  },
+  "type": "module",
+  "bin": {
+    "autocat-mcp": "index.js"
+  },
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "lib/",
+    "data/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18.17"
+  },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node --test test/*.test.js",
+    "test:offline": "node --test test/offline.test.js",
+    "test:live": "node --test test/stdio.test.js",
+    "pipe:bonk": "node test/pipe.js BONK"
+  }
+}

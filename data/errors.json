@@ -1,0 +1,670 @@
+{
+ "site": "https://autocatsol.com",
+ "index": "https://autocatsol.com/errors/",
+ "count": 50,
+ "entries": [
+  {
+   "slug": "account-already-in-use",
+   "title": "Account already in use — the address you are creating already exists",
+   "summary": "What 'account already in use' with Custom program error 0 means on Solana — why create-account collides, the keypair reuse behind it, and the idempotent fix.",
+   "fix": "createAccount hit an address that exists: use createIdempotent, createAccountWithSeed, or derive a new keypair.",
+   "codes": [],
+   "keywords": [
+    "account already in use",
+    "already in use"
+   ],
+   "url": "https://autocatsol.com/errors/account-already-in-use.html"
+  },
+  {
+   "slug": "account-borrow-failed",
+   "title": "AccountBorrowFailed — the data was already borrowed somewhere else",
+   "summary": "Why Solana returns AccountBorrowFailed — a mutable borrow held across a CPI, two references to one account, a re-entrant call — and how to restructure the borrow.",
+   "fix": "A mutable borrow outlived a CPI: drop the AccountInfo borrow (or re-borrow) before invoking another program.",
+   "codes": [],
+   "keywords": [
+    "accountborrowfailed",
+    "already borrowed",
+    "borrow failed"
+   ],
+   "url": "https://autocatsol.com/errors/account-borrow-failed.html"
+  },
+  {
+   "slug": "account-frozen-error",
+   "title": "Account is frozen: the mint can lock your balance",
+   "summary": "\"Account is frozen\" (SPL Token error 17) means the freeze authority locked the account.",
+   "fix": "Only the mint's freeze authority can thaw it. Check freezeAuthority on the mint: if it is active, the issuer can freeze holders at will.",
+   "codes": [
+    "17",
+    "0x11"
+   ],
+   "keywords": [
+    "account is frozen",
+    "account frozen",
+    "frozen",
+    "freeze authority"
+   ],
+   "url": "https://autocatsol.com/errors/account-frozen-error.html"
+  },
+  {
+   "slug": "account-not-initialized",
+   "title": "AccountNotInitialized: the account exists, the data does not",
+   "summary": "InstructionError AccountNotInitialized explained: the token account or state account the instruction needs was never created, or the wrong account was passed.",
+   "fix": "Create the account first: for a wallet use getOrCreateAssociatedTokenAccount (idempotent) before transfer/approve.",
+   "codes": [
+    "3012",
+    "0xbc4"
+   ],
+   "keywords": [
+    "accountnotinitialized",
+    "account not initialized",
+    "uninitialized"
+   ],
+   "url": "https://autocatsol.com/errors/account-not-initialized.html"
+  },
+  {
+   "slug": "account-owned-by-wrong-program",
+   "title": "AccountOwnedByWrongProgram: two token programs, one account format",
+   "summary": "Why Solana returns AccountOwnedByWrongProgram when a Token account meets a Token-2022 instruction (or the reverse), how to read a mint's owner, and what to do.",
+   "fix": "Token vs Token-2022 split: read the account's owner and send the instruction to the program that owns it.",
+   "codes": [],
+   "keywords": [
+    "accountownedbywrongprogram",
+    "owned by wrong program",
+    "wrong program"
+   ],
+   "url": "https://autocatsol.com/errors/account-owned-by-wrong-program.html"
+  },
+  {
+   "slug": "address-lookup-table-not-found",
+   "title": "Address lookup table not found — the table it points at is not there",
+   "summary": "Why a Solana v0 transaction fails with an address lookup table not found error, how to check a table's state and cluster, and when to rebuild without one.",
+   "fix": "The v0 transaction points at a table that is missing, deactivated or on another cluster: re-fetch the ALT and its addresses.",
+   "codes": [],
+   "keywords": [
+    "lookup table",
+    "addresslookuptable",
+    "alt not found"
+   ],
+   "url": "https://autocatsol.com/errors/address-lookup-table-not-found.html"
+  },
+  {
+   "slug": "anchor-account-discriminator-mismatch-3002",
+   "title": "AnchorError 3002 AccountDiscriminatorMismatch — this account is another type",
+   "summary": "How to fix AnchorError 3002 AccountDiscriminatorMismatch on Solana — what the first eight bytes of an account prove, and the four ways the wrong account arrives.",
+   "fix": "Anchor 3002: the account holds another type - check its first 8 bytes (discriminator) and pass the right account.",
+   "codes": [
+    "3002"
+   ],
+   "keywords": [
+    "accountdiscriminatormismatch",
+    "discriminator"
+   ],
+   "url": "https://autocatsol.com/errors/anchor-account-discriminator-mismatch-3002.html"
+  },
+  {
+   "slug": "anchor-constraint-mut-2000",
+   "title": "AnchorError 2000 ConstraintMut — the instruction tried to write a read-only account",
+   "summary": "How to fix AnchorError 2000 ConstraintMut on Solana — where the writable flag is set, why a client's account meta is usually the cause, and the three checks that prove it.",
+   "fix": "Anchor 2000 ConstraintMut: the instruction writes an account the message marked read-only - add isWritable on the client.",
+   "codes": [
+    "2000"
+   ],
+   "keywords": [
+    "constraintmut",
+    "constraint mut"
+   ],
+   "url": "https://autocatsol.com/errors/anchor-constraint-mut-2000.html"
+  },
+  {
+   "slug": "anchor-constraint-seeds-2006",
+   "title": "AnchorError 2006 ConstraintSeeds — the account is not the PDA the program derives",
+   "summary": "How to fix AnchorError 2006 ConstraintSeeds on Solana: which seed list diverged, why the bump matters, and the three checks that find the mismatch in a minute.",
+   "fix": "Anchor 2006 ConstraintSeeds: the seed list differs from what the program derives - pass the same seeds in the same order, with the right bump.",
+   "codes": [
+    "2006"
+   ],
+   "keywords": [
+    "constraintseeds",
+    "constraint seeds"
+   ],
+   "url": "https://autocatsol.com/errors/anchor-constraint-seeds-2006.html"
+  },
+  {
+   "slug": "anchor-constraint-signer-2002",
+   "title": "AnchorError 2002 ConstraintSigner — a signature the message does not carry",
+   "summary": "How to fix AnchorError 2002 ConstraintSigner on Solana — why a valid account fails the signer check, what a PDA needs instead, and how CPI signer privileges work.",
+   "fix": "Anchor 2002 ConstraintSigner: the account must sign but the message carries no signature - add it to signers, or sign as a PDA with invoke_signed.",
+   "codes": [
+    "2002"
+   ],
+   "keywords": [
+    "constraintsigner",
+    "constraint signer"
+   ],
+   "url": "https://autocatsol.com/errors/anchor-constraint-signer-2002.html"
+  },
+  {
+   "slug": "anchor-error-account-space-2019",
+   "title": "AnchorError 2019 ConstraintSpace — the declaration and the bytes disagree",
+   "summary": "What AnchorError 2019 ConstraintSpace means — a declared space that does not match the account, a struct that grew, a realloc that never ran — and how to size an account once.",
+   "fix": "Anchor 2019 ConstraintSpace: declared space differs from the bytes - 8 + size_of::<T>() plus the capacity of any Vec/String you store.",
+   "codes": [
+    "2019"
+   ],
+   "keywords": [
+    "constraintspace",
+    "constraint space"
+   ],
+   "url": "https://autocatsol.com/errors/anchor-error-account-space-2019.html"
+  },
+  {
+   "slug": "blockhash-not-found-expired",
+   "title": "Blockhash not found and Transaction expired",
+   "summary": "Why Solana returns \"Blockhash not found\" or \"Transaction expired\", how long a blockhash lives, and how to resubmit so the transaction lands the first time.",
+   "fix": "A blockhash lives about 150 slots (60-90s). Fetch getLatestBlockhash, sign again and resend; for a long wait use a durable nonce.",
+   "codes": [],
+   "keywords": [
+    "blockhash not found",
+    "transaction expired",
+    "blockhashnotfound",
+    "lastvalidblockheight",
+    "blockhash"
+   ],
+   "url": "https://autocatsol.com/errors/blockhash-not-found-expired.html"
+  },
+  {
+   "slug": "call-depth-exceeded",
+   "title": "CallDepth — the fifth program in the chain was not allowed to run",
+   "summary": "Why Solana returns exceeded maximum call depth — programmer-to-program calls nested past four levels, routers inside routers — and how to flatten a chain that is too deep.",
+   "fix": "The chain nested past four program hops: flatten one CPI step, or move a step up into the caller.",
+   "codes": [],
+   "keywords": [
+    "calldepth",
+    "call depth",
+    "maximum call depth"
+   ],
+   "url": "https://autocatsol.com/errors/call-depth-exceeded.html"
+  },
+  {
+   "slug": "compute-budget-exceeded",
+   "title": "Compute budget exceeded: the transaction ran out of CU",
+   "summary": "What \"Computational budget exceeded\" means, how the 200k per-instruction and 1.4M per-transaction CU limits work, and how to raise the limit without overpaying.",
+   "fix": "Raise the limit with ComputeBudgetProgram.setComputeUnitLimit (simulate to size it), add a priority fee, or shrink the instruction.",
+   "codes": [],
+   "keywords": [
+    "compute budget",
+    "computational budget",
+    "exceeded cus",
+    "cu limit",
+    "computebudgetexceeded"
+   ],
+   "url": "https://autocatsol.com/errors/compute-budget-exceeded.html"
+  },
+  {
+   "slug": "custom-program-error-0x1",
+   "title": "Custom program error: 0x1 — the amount does not fit",
+   "summary": "What \"Custom program error: 0x1\" means on Solana — too few lamports or too few tokens, which program returned it, and the exact arithmetic that fixes it.",
+   "fix": "0x1 is SPL Token's InsufficientFunds. Read the log line above it for the program id: the amount usually exceeds the balance, or the decimals are wrong.",
+   "codes": [
+    "0x1"
+   ],
+   "keywords": [
+    "custom program error",
+    "insufficient funds"
+   ],
+   "url": "https://autocatsol.com/errors/custom-program-error-0x1.html"
+  },
+  {
+   "slug": "incorrect-program-id",
+   "title": "IncorrectProgramId — an account does not belong to the program that was called",
+   "summary": "What IncorrectProgramId means on Solana, why a Token-2022 mint breaks SPL Token code, and the one account read that names which program owns what.",
+   "fix": "An account does not belong to the called program: compare the account's owner with the instruction's program id (token vs Token-2022 is the usual pair).",
+   "codes": [],
+   "keywords": [
+    "incorrectprogramid",
+    "incorrect program id"
+   ],
+   "url": "https://autocatsol.com/errors/incorrect-program-id.html"
+  },
+  {
+   "slug": "insufficient-funds-for-fee",
+   "title": "Insufficient funds for fee — the payer cannot cover its own transaction",
+   "summary": "Why Solana returns 'insufficient funds for fee' — how the fee is calculated, why the fee payer is usually a fresh keypair, and the exact balance that fixes it.",
+   "fix": "The fee payer cannot cover the fee: fund that exact wallet (often a fresh keypair), or use another payer.",
+   "codes": [],
+   "keywords": [
+    "insufficient funds for fee",
+    "for fee"
+   ],
+   "url": "https://autocatsol.com/errors/insufficient-funds-for-fee.html"
+  },
+  {
+   "slug": "insufficient-lamports-for-rent",
+   "title": "Insufficient lamports for rent: the account's floor",
+   "summary": "Why Solana says \"insufficient funds for rent\", what the rent-exempt minimum of a token account is, and the cheapest way to fix it or get it back.",
+   "fix": "Fund the account to the rent-exempt minimum (~0.00203928 SOL for a token account), or close accounts you no longer need.",
+   "codes": [],
+   "keywords": [
+    "insufficient lamports",
+    "rent-exempt",
+    "rent exempt",
+    "for rent",
+    "rent-exempt minimum"
+   ],
+   "url": "https://autocatsol.com/errors/insufficient-lamports-for-rent.html"
+  },
+  {
+   "slug": "invalid-account-data",
+   "title": "InvalidAccountData — the account is not the shape the program expected",
+   "summary": "What InvalidAccountData and \"failed to deserialize account\" mean on Solana, how to read the owner, the length and the discriminator, and the mismatch that fixes it.",
+   "fix": "The account is not the shape the program expects: check owner, data length and the 8-byte discriminator against the right program/IDL.",
+   "codes": [],
+   "keywords": [
+    "invalidaccountdata",
+    "invalid account data",
+    "failed to deserialize",
+    "deserialize"
+   ],
+   "url": "https://autocatsol.com/errors/invalid-account-data.html"
+  },
+  {
+   "slug": "invalid-instruction-data",
+   "title": "InvalidInstructionData — the program could not read the instruction",
+   "summary": "Why a Solana transaction fails with invalid instruction data — a stale IDL, a Token-2022 call sent to the old token program, a truncated payload — and how to read it.",
+   "fix": "The program cannot parse the bytes: a stale IDL/discriminator, a Token-2022 instruction sent to the old program, or a wrong argument type.",
+   "codes": [],
+   "keywords": [
+    "invalidinstructiondata",
+    "invalid instruction data"
+   ],
+   "url": "https://autocatsol.com/errors/invalid-instruction-data.html"
+  },
+  {
+   "slug": "invalid-seeds",
+   "title": "InvalidSeeds — the seed list cannot produce a valid address",
+   "summary": "Why Solana returns invalid seeds or max seed length exceeded — a seed over 32 bytes, more than sixteen seeds, a base58 string used as bytes, the wrong program id.",
+   "fix": "A seed is over 32 bytes, there are more than 16 seeds, or a byte broke the UTF-8 rule - trim or hash the long one.",
+   "codes": [],
+   "keywords": [
+    "invalidseeds",
+    "max seed length",
+    "invalid seeds"
+   ],
+   "url": "https://autocatsol.com/errors/invalid-seeds.html"
+  },
+  {
+   "slug": "jito-bundle-not-landed",
+   "title": "A Jito bundle that never landed — expired, underpaid or rejected",
+   "summary": "Why a Jito bundle fails to land on Solana — bundle status meanings, the tip floor that decides inclusion, and the retry loop that does not send twice.",
+   "fix": "Read the bundle status (Invalid/Expired/Landed) and raise the tip above the current floor; a landed bundle is atomic.",
+   "codes": [],
+   "keywords": [
+    "jito",
+    "bundle",
+    "tip floor"
+   ],
+   "url": "https://autocatsol.com/errors/jito-bundle-not-landed.html"
+  },
+  {
+   "slug": "jupiter-no-route-found",
+   "title": "Could not find any route — the aggregator found no market to cross",
+   "summary": "Why Jupiter quotes fail with no route found — no pool, a mint too new, decimals or amount, a Token-2022 fee mint, a blocked token — and which of them is fixable.",
+   "fix": "No pool to cross: a token too new, the wrong mint, a size outside pool depth, wrong decimals, or a Token-2022 transfer fee - quote the direct markets.",
+   "codes": [],
+   "keywords": [
+    "no route",
+    "could not find any route",
+    "route not found"
+   ],
+   "url": "https://autocatsol.com/errors/jupiter-no-route-found.html"
+  },
+  {
+   "slug": "missing-required-signature",
+   "title": "MissingRequiredSignature — the account had to sign and did not",
+   "summary": "Why Solana returns missing required signature for an instruction — unsigned new accounts, half-signed multisigs, PDAs without invoke_signed — and the four-step fix.",
+   "fix": "The account has to sign: check the signers array, and for a multisig collect every required signature.",
+   "codes": [],
+   "keywords": [
+    "missingrequiredsignature",
+    "missing required signature"
+   ],
+   "url": "https://autocatsol.com/errors/missing-required-signature.html"
+  },
+  {
+   "slug": "network-request-failed",
+   "title": "Network request failed — the call never reached a node",
+   "summary": "Why a wallet or dApp shows network request failed or Failed to fetch on Solana — a dead RPC, CORS, an ad-blocker, a captive portal — and how to prove nothing was sent.",
+   "fix": "The call never reached a node: a dead RPC, CORS, an ad-blocker or VPN, or mixed content - test the endpoint in the browser.",
+   "codes": [],
+   "keywords": [
+    "network request failed",
+    "failed to fetch",
+    "networkerror",
+    "network error"
+   ],
+   "url": "https://autocatsol.com/errors/network-request-failed.html"
+  },
+  {
+   "slug": "no-record-of-prior-credit",
+   "title": "No record of a prior credit — the account being debited was never funded",
+   "summary": "What \"Attempt to debit an account but found no record of a prior credit\" means on Solana, why a wallet that shows a balance still throws it, and the four checks that settle it.",
+   "fix": "The debited account has never been funded: send SOL to that exact address first, then retry.",
+   "codes": [],
+   "keywords": [
+    "no record of a prior credit",
+    "prior credit"
+   ],
+   "url": "https://autocatsol.com/errors/no-record-of-prior-credit.html"
+  },
+  {
+   "slug": "node-is-behind",
+   "title": "Node is behind — the endpoint answered, and its answer was old",
+   "summary": "What a node-is-behind or node-is-unhealthy answer from a Solana RPC means, why it causes blockhash and balance errors, and how to check a slot against a second source.",
+   "fix": "The endpoint answered with old data and its slot lags: switch endpoint - blockhash and balance reads from it will keep failing.",
+   "codes": [],
+   "keywords": [
+    "node is behind",
+    "node-is-behind",
+    "unhealthy",
+    "behind"
+   ],
+   "url": "https://autocatsol.com/errors/node-is-behind.html"
+  },
+  {
+   "slug": "not-enough-account-keys",
+   "title": "NotEnoughAccountKeys — the instruction read past the accounts it was given",
+   "summary": "What NotEnoughAccountKeys means on Solana, why a CPI or an Anchor client hits it, and how to compare an instruction's account list with the program's IDL.",
+   "fix": "The instruction read past its account list: compare the accounts your client sends with the order the instruction expects.",
+   "codes": [],
+   "keywords": [
+    "notenoughaccountkeys",
+    "not enough account keys"
+   ],
+   "url": "https://autocatsol.com/errors/not-enough-account-keys.html"
+  },
+  {
+   "slug": "privilege-escalation-error",
+   "title": "PrivilegeEscalation — a call asked for more than the caller held",
+   "summary": "Why Solana returns PrivilegeEscalation — a CPI asking for a signer or writable flag the caller did not have, a PDA signer without invoke_signed — and the fix.",
+   "fix": "A CPI asked for a signer or writable flag the caller does not hold: give the outer instruction that privilege first.",
+   "codes": [],
+   "keywords": [
+    "privilegeescalation",
+    "privilege escalation"
+   ],
+   "url": "https://autocatsol.com/errors/privilege-escalation-error.html"
+  },
+  {
+   "slug": "program-failed-to-complete",
+   "title": "Program failed to complete — it ran out of room, not out of permission",
+   "summary": "Why a Solana program returns Program failed to complete — the compute limit, a panic in the program, or a runtime fault — and how unitsConsumed from a simulation names the fix.",
+   "fix": "Usually a panic or a CU overrun inside the program: read the log lines just before it - an assert, an unwrap, or a budget that ran out.",
+   "codes": [],
+   "keywords": [
+    "program failed to complete",
+    "failed to complete"
+   ],
+   "url": "https://autocatsol.com/errors/program-failed-to-complete.html"
+  },
+  {
+   "slug": "pumpfun-transaction-failed",
+   "title": "pump.fun failed — one toast, six different failures",
+   "summary": "Why a pump.fun buy or sell fails with one generic toast — curve slippage, a graduated token, an expired blockhash, a priority fee that lost the race — and how to tell them apart.",
+   "fix": "One toast, six causes: curve slippage, a graduated token, an expired blockhash, too little SOL, a low priority fee, or a changed mint authority. Read the inner logs, or run the mint through scan_solana_token first.",
+   "codes": [],
+   "keywords": [
+    "pump.fun",
+    "pumpfun"
+   ],
+   "url": "https://autocatsol.com/errors/pumpfun-transaction-failed.html"
+  },
+  {
+   "slug": "rpc-403-forbidden",
+   "title": "403 Forbidden — the request was understood and refused",
+   "summary": "Why a Solana RPC returns 403 Forbidden — a missing or revoked key, a wrong network path, a domain allowlist, a region block — and how to tell it from a 429.",
+   "fix": "Key missing or revoked, or the path is wrong - check https vs wss, devnet vs mainnet, and domain allowlists.",
+   "codes": [
+    "403"
+   ],
+   "keywords": [
+    "403",
+    "forbidden"
+   ],
+   "url": "https://autocatsol.com/errors/rpc-403-forbidden.html"
+  },
+  {
+   "slug": "rpc-429-rate-limit",
+   "title": "429 Too Many Requests: the endpoint's limit, not the chain's",
+   "summary": "Why a Solana RPC answers 429 Too Many Requests, what the free endpoints count, and how to back off, batch and cache so a zero-cost bot keeps running.",
+   "fix": "Back off with jitter, batch getMultipleAccounts, or change endpoint — free public RPCs count per IP.",
+   "codes": [
+    "429"
+   ],
+   "keywords": [
+    "429",
+    "too many requests",
+    "rate limit",
+    "rate-limit"
+   ],
+   "url": "https://autocatsol.com/errors/rpc-429-rate-limit.html"
+  },
+  {
+   "slug": "send-transaction-error",
+   "title": "SendTransactionError — the RPC refused the bytes before a leader took them",
+   "summary": "What SendTransactionError means in @solana/web3.js — the preflight logs it carries, the six inner failures behind it, and how to read them without an explorer.",
+   "fix": "The RPC refused the bytes before a leader took them: read error.logs - all six inner causes are printed there.",
+   "codes": [],
+   "keywords": [
+    "sendtransactionerror",
+    "send transaction error"
+   ],
+   "url": "https://autocatsol.com/errors/send-transaction-error.html"
+  },
+  {
+   "slug": "signature-verification-failed",
+   "title": "Signature verification failed — the message changed after it was signed",
+   "summary": "What signature verification failed means on Solana, the five ways a signed message stops matching its signature, and how to tell it apart from a missing signature.",
+   "fix": "The message changed after signing: set blockhash, accounts and fee payer before signing, sign last, and never re-serialize in another order.",
+   "codes": [],
+   "keywords": [
+    "signature verification failed"
+   ],
+   "url": "https://autocatsol.com/errors/signature-verification-failed.html"
+  },
+  {
+   "slug": "slippage-tolerance-exceeded-6001",
+   "title": "Slippage tolerance exceeded: 0x1771 and 6001 are one number",
+   "summary": "Why a Solana swap fails with 0x1771 or 6001 on Jupiter and Raydium, what price impact and pool depth have to do with it, and how to size the trade instead of raising slippage.",
+   "fix": "6001 = 0x1771 SlippageToleranceExceeded. Raise slippage slightly, cut the size, or route through a deeper pool — the price moved between quote and execution.",
+   "codes": [
+    "6001",
+    "0x1771"
+   ],
+   "keywords": [
+    "slippage",
+    "tolerance exceeded",
+    "price impact"
+   ],
+   "url": "https://autocatsol.com/errors/slippage-tolerance-exceeded-6001.html"
+  },
+  {
+   "slug": "solana-rpc-504-gateway-timeout",
+   "title": "504 Gateway Timeout — the RPC's edge gave up waiting on its own node",
+   "summary": "What a 504 Gateway Timeout from a Solana RPC means, why it is the provider's edge and not the chain, and how to find out whether your transaction landed anyway.",
+   "fix": "The provider's edge gave up on its own node, not the chain: retry, or switch endpoint/cluster.",
+   "codes": [
+    "504"
+   ],
+   "keywords": [
+    "504",
+    "gateway timeout"
+   ],
+   "url": "https://autocatsol.com/errors/solana-rpc-504-gateway-timeout.html"
+  },
+  {
+   "slug": "token-2022-non-transferable",
+   "title": "NonTransferable — a mint whose tokens can only be minted and burned",
+   "summary": "What the Token-2022 non-transferable extension means, why a swap of such a mint reverts, and how to see the extension on a mint before you buy.",
+   "fix": "The mint's NonTransferable extension blocks transfers by design - such a token can only be minted and burned.",
+   "codes": [],
+   "keywords": [
+    "nontransferable",
+    "non-transferable"
+   ],
+   "url": "https://autocatsol.com/errors/token-2022-non-transferable.html"
+  },
+  {
+   "slug": "token-2022-transfer-fee-withheld",
+   "title": "The transfer fee extension — a transfer that quietly sends less",
+   "summary": "Why a Token-2022 transfer delivers less than the amount sent, how the fee is withheld and harvested, and why pools and slippage maths break on fee-bearing mints.",
+   "fix": "A Token-2022 transfer fee keeps a cut: compute the amount actually received at the current fee rate before quoting a fill.",
+   "codes": [],
+   "keywords": [
+    "transferfee",
+    "transfer fee"
+   ],
+   "url": "https://autocatsol.com/errors/token-2022-transfer-fee-withheld.html"
+  },
+  {
+   "slug": "token-2022-transfer-hook-failed",
+   "title": "TransferHook — every transfer calls another program, and it refused",
+   "summary": "Why a Token-2022 transfer fails in a hook program, how to read the hook's own error from the logs, and why some hooks are allowlists that block a wallet.",
+   "fix": "Every transfer calls another program: the hook's own error sits in the CPI log lines under the transfer.",
+   "codes": [],
+   "keywords": [
+    "transferhook",
+    "transfer hook"
+   ],
+   "url": "https://autocatsol.com/errors/token-2022-transfer-hook-failed.html"
+  },
+  {
+   "slug": "token-account-not-found",
+   "title": "TokenAccountNotFoundError — the account has not been created yet",
+   "summary": "Why a Solana script or wallet returns TokenAccountNotFoundError, how the associated token account is derived, and the one instruction plus 0.00203928 SOL that fixes it.",
+   "fix": "The associated token account does not exist yet: derive it (getAssociatedTokenAddress) and create it idempotently before reading or transferring.",
+   "codes": [],
+   "keywords": [
+    "tokenaccountnotfound",
+    "token account not found",
+    "could not find account",
+    "associated token account"
+   ],
+   "url": "https://autocatsol.com/errors/token-account-not-found.html"
+  },
+  {
+   "slug": "token-mint-mismatch",
+   "title": "Mint mismatch — the account holds a different token than the instruction says",
+   "summary": "What a mint mismatch error means on Solana — a token account paired with the wrong mint in a transfer, a pool or an associated account — and how to check it in one read.",
+   "fix": "The token account holds a different mint than the instruction expects: derive the account from the right mint.",
+   "codes": [],
+   "keywords": [
+    "mint mismatch",
+    "wrong mint"
+   ],
+   "url": "https://autocatsol.com/errors/token-mint-mismatch.html"
+  },
+  {
+   "slug": "transaction-expired-nonce",
+   "title": "A used nonce — the transaction was valid once, and that once has passed",
+   "summary": "Why a durable nonce transaction fails with an expired nonce — two transactions on one nonce, an advanced account, the wrong authority — and how to build a safe signed batch.",
+   "fix": "One nonce, one transaction: advance the nonce account and build a new transaction instead of resending the old bytes.",
+   "codes": [],
+   "keywords": [
+    "nonce",
+    "durable nonce"
+   ],
+   "url": "https://autocatsol.com/errors/transaction-expired-nonce.html"
+  },
+  {
+   "slug": "transaction-not-confirmed",
+   "title": "Not confirmed in 30 seconds — the transaction may still be alive",
+   "summary": "\"Transaction was not confirmed in 30.00 seconds\" and exceeded retries on Solana: how to check the signature, why it may still land, and when to rebuild with a fresh blockhash.",
+   "fix": "Check getSignatureStatuses before re-sending. If it landed, do not send again; if not, resend with a fresh blockhash.",
+   "codes": [],
+   "keywords": [
+    "not confirmed",
+    "timed out waiting",
+    "signature confirmation"
+   ],
+   "url": "https://autocatsol.com/errors/transaction-not-confirmed.html"
+  },
+  {
+   "slug": "transaction-simulation-failed",
+   "title": "Transaction simulation failed — your wallet stopped it before the chain saw it",
+   "summary": "What \"Transaction simulation failed: Error processing Instruction\" means on Solana — which instruction failed, what the inner program error says, and why nothing was charged.",
+   "fix": "The wallet simulated it first: read the failing instruction index and the program logs it printed - the real error is inside them.",
+   "codes": [],
+   "keywords": [
+    "simulation failed",
+    "transaction simulation failed",
+    "error processing instruction"
+   ],
+   "url": "https://autocatsol.com/errors/transaction-simulation-failed.html"
+  },
+  {
+   "slug": "transaction-too-large",
+   "title": "Transaction too large: the 1232-byte envelope",
+   "summary": "\"Transaction too large\" means the message passed Solana's 1232-byte packet limit.",
+   "fix": "The message passed Solana's 1232-byte limit: drop accounts, use an address lookup table (v0), or split into two transactions.",
+   "codes": [
+    "1232"
+   ],
+   "keywords": [
+    "transaction too large",
+    "too large"
+   ],
+   "url": "https://autocatsol.com/errors/transaction-too-large.html"
+  },
+  {
+   "slug": "unbalanced-instruction",
+   "title": "UnbalancedInstruction — the sum did not survive the instruction",
+   "summary": "Why Solana returns unbalanced instruction when a program moves lamports without a matching debit and credit — direct lamport edits, closed accounts, fee skims.",
+   "fix": "Lamports moved without a matching debit and credit inside one instruction - every transfer needs both sides.",
+   "codes": [],
+   "keywords": [
+    "unbalancedinstruction",
+    "unbalanced"
+   ],
+   "url": "https://autocatsol.com/errors/unbalanced-instruction.html"
+  },
+  {
+   "slug": "wallet-not-connected-error",
+   "title": "WalletNotConnectedError — the provider has no account to sign with",
+   "summary": "Why WalletNotConnectedError appears in a Solana dApp — the difference between an adapter and a connected account, and the four states that look connected but are not.",
+   "fix": "No account is connected to the adapter: connect first (or check autoConnect) before calling signTransaction.",
+   "codes": [],
+   "keywords": [
+    "walletnotconnected",
+    "wallet not connected"
+   ],
+   "url": "https://autocatsol.com/errors/wallet-not-connected-error.html"
+  },
+  {
+   "slug": "wallet-not-ready-error",
+   "title": "WalletNotReadyError — there is nothing in this browser to connect to",
+   "summary": "Why a Solana site throws WalletNotReadyError even though the wallet is on your phone — extension missing, wrong browser, an in-app webview — and what actually connects.",
+   "fix": "The chosen wallet is not installed in this browser, or the extension cannot inject into this page - open the site in a normal tab, or deep link to the mobile app.",
+   "codes": [],
+   "keywords": [
+    "walletnotready",
+    "wallet not ready"
+   ],
+   "url": "https://autocatsol.com/errors/wallet-not-ready-error.html"
+  },
+  {
+   "slug": "wallet-sign-transaction-error",
+   "title": "WalletSignTransactionError — the signature never reached the chain",
+   "summary": "What WalletSignTransactionError means in Phantom, Solflare and Backpack — the 4001 rejection behind it, the wallet failures that look identical, and the fix for each.",
+   "fix": "Read err.code: 4001 is the user pressing reject; anything else is an approval or signing failure inside the wallet.",
+   "codes": [
+    "4001"
+   ],
+   "keywords": [
+    "walletsigntransactionerror",
+    "user rejected",
+    "rejected the request"
+   ],
+   "url": "https://autocatsol.com/errors/wallet-sign-transaction-error.html"
+  }
+ ]
+}
