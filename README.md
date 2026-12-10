@@ -367,3 +367,6 @@ test/             offline.test.js · cli.test.js · stdio.test.js · pipe.js · 
 ```
 
 MIT. Built for [autocatsol.com](https://autocatsol.com/ai.html) — 176 free Solana tools, no signup.
+
+**News and updates** — [Telegram channel @autocat_sol_news](https://t.me/s/autocat_sol_news):
+release notes and how-tos, readable in the browser without a Telegram account.
