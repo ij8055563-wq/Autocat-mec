@@ -1,0 +1,37 @@
+{
+  "$schema": "https://raw.githubusercontent.com/ScoopInstaller/Scoop/master/schema.json",
+  "version": "1.0.1",
+  "description": "Free, read-only Solana token scan in the terminal plus an MCP server for Claude Desktop, Cursor and Windsurf: price, market cap, liquidity, mint/freeze authority and RugCheck score from DexScreener, RugCheck and Jupiter. No API key, no wallet.",
+  "homepage": "https://autocatsol.com/ai.html",
+  "license": "MIT",
+  "notes": [
+    "autocat-scan BONK         scan a token (ticker or mint address)",
+    "autocat-scan BONK --json  the structured model as JSON",
+    "autocat-scan --version    check the install",
+    "autocat-mcp               MCP server on stdio: set it as \"command\" in Claude Desktop, Cursor, Windsurf or VS Code"
+  ],
+  "depends": "nodejs",
+  "url": "https://github.com/ij8055563-wq/Autocat-mec/releases/download/v1.0.1/autocat-mcp-1.0.1.zip",
+  "hash": "2ce69f81b53fee7152dc3aa45bb5e7e2c4f4daf805df65e135bf9acb92f192ed",
+  "extract_dir": "autocat-mcp-1.0.1",
+  "bin": [
+    [
+      "bin\\autocat-scan.cmd",
+      "autocat-scan"
+    ],
+    [
+      "bin\\autocat-mcp.cmd",
+      "autocat-mcp"
+    ]
+  ],
+  "checkver": {
+    "github": "https://github.com/ij8055563-wq/Autocat-mec",
+    "regex": "v([\\d.]+)"
+  },
+  "autoupdate": {
+    "url": "https://github.com/ij8055563-wq/Autocat-mec/releases/download/v$version/autocat-mcp-$version.zip",
+    "hash": {
+      "url": "$url.sha256"
+    }
+  }
+}

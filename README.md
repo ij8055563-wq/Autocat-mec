@@ -361,7 +361,8 @@ Dockerfile        node:22-alpine, no install step, CMD node index.js
 glama.json        Glama registry metadata (maintainers)
 bucket/           autocat-scan.json — Scoop manifest (v1.0.1 asset + SHA256)
 Formula/          autocat-scan.rb — Homebrew formula (v1.0.1 asset + SHA256)
-scripts/          build-release.sh — builds the zip / tar.gz / tgz assets for a tag
+scripts/          build-release.sh (the zip / tar.gz / tgz for a tag) · verify-release.sh
+                  (published asset URLs, and SHA256 against the two manifests)
 test/             offline.test.js · cli.test.js · stdio.test.js · pipe.js · helpers.js
 ```
 

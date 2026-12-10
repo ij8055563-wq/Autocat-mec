@@ -13,7 +13,7 @@
 #
 # Only git-tracked files are packaged, and bucket/ + Formula/ are left out: the
 # manifests are install metadata, not part of the program, and the formula's hash
-# cannot be inside the archive it hashes.
+# cannot sit inside the archive it hashes. Run it after committing the version bump.
 
 set -euo pipefail
 
@@ -25,11 +25,6 @@ NAME="autocat-mcp-$VERSION"
 DIST="$ROOT/dist"
 BUILD="$ROOT/build"
 STAGE="$BUILD/$NAME"
-
-if ! command -v zip >/dev/null; then
-  echo "zip is required (apt install zip / brew install zip)" >&2
-  exit 1
-fi
 
 rm -rf "$DIST" "$STAGE"
 mkdir -p "$DIST" "$STAGE"
@@ -46,10 +41,29 @@ for f in "${FILES[@]}"; do
   cp -p "$f" "$STAGE/$f"
 done
 
-# A rogue node_modules or dist inside the stage would change the hash for no reason.
+# A stray node_modules or dist inside the stage would change the hash for no reason.
 test ! -e "$STAGE/node_modules" || { echo "stage has node_modules" >&2; exit 1; }
 
-(cd "$BUILD" && zip -qr -X "$DIST/$NAME.zip" "$NAME")
+# zip(1) when installed, Python's zipfile otherwise — same entry layout either way.
+make_zip() {
+  if command -v zip >/dev/null; then
+    (cd "$BUILD" && zip -qr -X "$1" "$NAME")
+  else
+    (cd "$BUILD" && python3 - "$1" "$NAME" <<'PY'
+import os, sys, zipfile
+out, root = sys.argv[1], sys.argv[2]
+with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
+    for base, dirs, files in os.walk(root):
+        dirs.sort()
+        z.write(base)
+        for name in sorted(files):
+            z.write(os.path.join(base, name))
+PY
+    )
+  fi
+}
+
+(cd "$BUILD" && make_zip "$DIST/$NAME.zip")
 tar -czf "$DIST/$NAME.tar.gz" -C "$BUILD" "$NAME"
 npm pack --silent --pack-destination "$DIST" >/dev/null
 
