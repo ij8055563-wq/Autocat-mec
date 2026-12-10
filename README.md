@@ -10,6 +10,7 @@ anything.
 
 [![autocat-mcp MCP server](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec/badges/score.svg)](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec)
 [![release](https://img.shields.io/badge/release-v1.0.1-2ea44f)](https://github.com/ij8055563-wq/Autocat-mec/releases/tag/v1.0.1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ij8055563-wq/Autocat-mec)
 [![node](https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -104,6 +105,18 @@ deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/inde
 The same URL in `args` gives any MCP client a server with no install step and no absolute path
 (see [Deno or Bun instead of Node](#deno-or-bun-instead-of-node) for the four-host `--allow-net`
 flag set that runs it without `-A`).
+
+### Nothing to install at all: a codespace
+
+[Open this repository in GitHub Codespaces](https://codespaces.new/ij8055563-wq/Autocat-mec) and
+`.devcontainer/devcontainer.json` does the rest: a Node 22 machine, the offline test suite run once
+when the codespace is created, and `autocat-mcp 1.0.1` printed in the terminal when you attach.
+From there `node index.js --tools` lists the three tools, and `node bin/autocat-scan.js BONK`
+prints a real scan. It is the stock `mcr.microsoft.com/devcontainers/javascript-node:22` image
+with nothing else installed, so there is nothing to compile and nothing here for this repository
+to pay for — Codespaces charges the compute to your own GitHub account (Free plan: 120 hours and
+15 GB-month a month). The server speaks MCP over stdio, so the codespace gives you a terminal to
+run it in, not a hosted web page.
 
 ### One file, four clients — `.mcp.json`
 

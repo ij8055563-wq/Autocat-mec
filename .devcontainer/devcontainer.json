@@ -1,0 +1,8 @@
+{
+  "name": "autocat-mcp",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:22",
+  "remoteUser": "node",
+  "hostRequirements": { "cpus": 2 },
+  "postCreateCommand": "node --test test/offline.test.js",
+  "postAttachCommand": "node index.js --version"
+}
