@@ -8,6 +8,8 @@ and 50 decoded Solana errors with fixes.
 Zero dependencies, no API key, no signup, no wallet. Read-only: it cannot sign, send or move
 anything.
 
+**For non-developers:** 12 everyday browser tools (no sign-up, nothing uploaded) at [autocatsol.com/easy](https://autocatsol.com/easy/) · a green/yellow/red Solana token check in Telegram at [@autocat_sol_ai_bot](https://t.me/autocat_sol_ai_bot).
+
 [![autocat-mcp MCP server](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec/badges/score.svg)](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec)
 [![release](https://img.shields.io/badge/release-v1.0.1-2ea44f)](https://github.com/ij8055563-wq/Autocat-mec/releases/tag/v1.0.1)
 [![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/ij8055563-wq/Autocat-mec)
