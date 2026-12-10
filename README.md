@@ -9,7 +9,7 @@ Zero dependencies, no API key, no signup, no wallet. Read-only: it cannot sign, 
 anything.
 
 [![autocat-mcp MCP server](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec/badges/score.svg)](https://glama.ai/mcp/servers/ij8055563-wq/Autocat-mec)
-[![release](https://img.shields.io/badge/release-mcp--v1.0-2ea44f)](https://github.com/ij8055563-wq/auto-cat/releases)
+[![release](https://img.shields.io/badge/release-v1.0.1-2ea44f)](https://github.com/ij8055563-wq/Autocat-mec/releases/tag/v1.0.1)
 [![node](https://img.shields.io/badge/node-%3E%3D18.17-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![dependencies](https://img.shields.io/badge/dependencies-0-brightgreen)](package.json)
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -54,6 +54,41 @@ LINKS
 Every scan also returns a `structuredContent` object (mint, price, `authorities`, `risk.score`,
 `links`) so an agent can reason over the numbers instead of re-parsing the text.
 
+## Install in one line
+
+Scoop (Windows) and Homebrew (macOS, Linux) install two commands from this repository's
+[v1.0.1 release](https://github.com/ij8055563-wq/Autocat-mec/releases/tag/v1.0.1) — `autocat-scan`
+for a scan in the terminal and `autocat-mcp` for the MCP server. Node is pulled in as a dependency;
+there is no npm account, no publish step and nothing to clone.
+
+**Windows — Scoop**
+
+```powershell
+scoop bucket add autocat-mec https://github.com/ij8055563-wq/Autocat-mec
+scoop install autocat-scan          # bucket/autocat-scan.json
+autocat-scan BONK                   # same report as the tool above
+```
+
+**macOS / Linux — Homebrew**
+
+```bash
+brew tap ij8055563-wq/autocat-mec https://github.com/ij8055563-wq/Autocat-mec
+brew install autocat-scan           # Formula/autocat-scan.rb
+autocat-scan BONK
+```
+
+`autocat-scan --version` prints `autocat-scan 1.0.1`; `autocat-scan <mint> --json` prints the
+structured model. Both packages install `autocat-mcp` too, so an MCP client can point at the
+command instead of a path:
+
+```json
+{ "mcpServers": { "autocat": { "command": "autocat-mcp" } } }
+```
+
+Both manifests live in this repository and can be read before you install:
+`bucket/autocat-scan.json` (Scoop checks its SHA256), `Formula/autocat-scan.rb` (Homebrew checks
+its SHA256), and `scripts/build-release.sh`, which builds the archives those hashes belong to.
+
 ## Setup
 
 Node 18.17 or newer — or Deno 2, or Bun. That is the only requirement: the server has no
@@ -63,7 +98,7 @@ dependencies to install.
 
 ```bash
 deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/index.js --version
-# autocat-mcp 1.0.0 — drop --version to get the MCP server on stdio
+# autocat-mcp 1.0.1 — drop --version to get the MCP server on stdio
 ```
 
 The same URL in `args` gives any MCP client a server with no install step and no absolute path
@@ -129,7 +164,7 @@ Edit `claude_desktop_config.json` and restart the app:
 Release-tarball form of the same line, which is how the `autocat-scan` CLI ships:
 
 ```json
-{ "mcpServers": { "autocat": { "command": "npx", "args": ["-y", "https://github.com/ij8055563-wq/auto-cat/releases/download/mcp-v1.0/autocat-mcp-1.0.0.tgz"] } } }
+{ "mcpServers": { "autocat": { "command": "npx", "args": ["-y", "https://github.com/ij8055563-wq/Autocat-mec/releases/download/v1.0.1/autocat-mcp-1.0.1.tgz"] } } }
 ```
 
 **Straight from this repository** (no npm publish needed, git required):
@@ -138,9 +173,10 @@ Release-tarball form of the same line, which is how the `autocat-scan` CLI ships
 { "mcpServers": { "autocat": { "command": "npx", "args": ["-y", "github:ij8055563-wq/Autocat-mec"] } } }
 ```
 
-> Status: `autocat-mcp` is **not on the npm registry yet** (`npx autocat-mcp` answers 404), so the
-> `autocat-mcp` name in the line above will not resolve. The `github:` line and the `mcp-v1.0`
-> release tarball are live and tested; the local checkout line above works as soon as you have
+> Status: `autocat-mcp` is **not on the npm registry** (`npx autocat-mcp` answers 404), so the
+> bare name in the line above will not resolve. The `github:` line and the `v1.0.1` release tarball
+> are live and tested, and Scoop/Homebrew install the same code from that release (see
+> [Install in one line](#install-in-one-line)); the local checkout line works as soon as you have
 > cloned the repository.
 
 ### Cursor
@@ -167,10 +203,13 @@ It speaks MCP over stdio (newline-delimited JSON-RPC 2.0, protocol `2025-06-18`;
 are negotiated down automatically). Launch `node index.js` and frame requests on stdin.
 
 ```bash
-node index.js --version   # autocat-mcp 1.0.0
+node index.js --version   # autocat-mcp 1.0.1
 node index.js --tools     # the tool list as JSON
 node index.js --help
 AUTOCAT_MCP_DEBUG=1 node index.js   # protocol notes on stderr
+
+node bin/autocat-scan.js BONK       # the same scan as a terminal command
+node bin/autocat-scan.js BONK --json
 ```
 
 ### Deno or Bun instead of Node
@@ -192,7 +231,7 @@ deno run -A https://raw.githubusercontent.com/ij8055563-wq/Autocat-mec/main/inde
 
 # from a checkout
 deno run -A index.js              # MCP server over stdio
-deno run -A index.js --version    # autocat-mcp 1.0.0
+deno run -A index.js --version    # autocat-mcp 1.0.1
 deno run -A index.js --tools      # the three tool definitions as JSON
 ```
 
@@ -212,14 +251,15 @@ if you want protocol notes on stderr):
 deno run --allow-read --allow-net=api.dexscreener.com,api.rugcheck.xyz,lite-api.jup.ag index.js
 ```
 
-Tests under Deno: `deno test --allow-all test/` → **15 passed** (12 offline, 3 live).
+Tests under Deno: `deno test --allow-all test/` → **19 passed** (16 offline, 3 live), re-run on
+2026-12-10 with Deno 2.9.9 against this version.
 
 **Bun** ([bun.sh](https://bun.sh)):
 
 ```bash
 bun index.js                                  # MCP server over stdio
-bun index.js --version                        # autocat-mcp 1.0.0
-bun x github:ij8055563-wq/Autocat-mec --version   # no checkout, no npm — autocat-mcp 1.0.0
+bun index.js --version                        # autocat-mcp 1.0.1
+bun x github:ij8055563-wq/Autocat-mec --version   # no checkout, no npm — autocat-mcp 1.0.1
 ```
 
 Client blocks: `{ "command": "bun", "args": ["/absolute/path/to/autocat-mcp/index.js"] }` for a
@@ -291,8 +331,9 @@ docker run -i --rm autocat-mcp        # MCP over stdio
 ## Tests
 
 ```bash
-npm test                 # 14 tests: 11 offline + 3 live network
+npm test                 # 19 tests: 16 offline + 3 live network
 node --test test/offline.test.js   # catalogue, error matcher, JSON-RPC handshake (no network)
+node --test test/cli.test.js       # the installed autocat-scan command (no network)
 node --test test/stdio.test.js     # real scan_solana_token calls against the live feeds
 ```
 
@@ -306,6 +347,7 @@ batches, and a notification that must stay silent).
 
 ```
 index.js          entry point: stdio server, --help / --version / --tools
+bin/autocat-scan.js  the terminal scan Scoop and Homebrew install; .cmd wrappers for Windows
 lib/server.js     JSON-RPC 2.0 over stdio (initialize, tools/list, tools/call, ping)
 lib/tools.js      the three tool definitions + handlers
 lib/scan.js       resolve → fetch → scan model → plain-text report
@@ -317,7 +359,10 @@ data/             errors.json · tools.json · scan-slugs.json (generated from t
 Dockerfile        node:22-alpine, no install step, CMD node index.js
 .mcp.json         portable client config — npx from GitHub, no path to edit
 glama.json        Glama registry metadata (maintainers)
-test/             offline.test.js · stdio.test.js · pipe.js · helpers.js
+bucket/           autocat-scan.json — Scoop manifest (v1.0.1 asset + SHA256)
+Formula/          autocat-scan.rb — Homebrew formula (v1.0.1 asset + SHA256)
+scripts/          build-release.sh — builds the zip / tar.gz / tgz assets for a tag
+test/             offline.test.js · cli.test.js · stdio.test.js · pipe.js · helpers.js
 ```
 
 MIT. Built for [autocatsol.com](https://autocatsol.com/ai.html) — 176 free Solana tools, no signup.

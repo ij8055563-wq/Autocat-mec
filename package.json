@@ -1,7 +1,7 @@
 {
   "name": "autocat-mcp",
-  "version": "1.0.0",
-  "description": "Free Solana MCP server for Claude Desktop, Cursor and Windsurf: token scan (price, liquidity, market cap, mint/freeze authority, RugCheck score), the autocatsol.com 176-tool suite, and 50 decoded Solana errors. Zero dependencies, no API key, no wallet, read-only.",
+  "version": "1.0.1",
+  "description": "Free Solana MCP server (Claude Desktop, Cursor, Windsurf) and the autocat-scan terminal scan, installable with Scoop or Homebrew: price, liquidity, market cap, mint/freeze authority, RugCheck score, the autocatsol.com 176-tool suite and 50 decoded Solana errors. Zero dependencies, no API key, no wallet, read-only.",
   "keywords": [
     "mcp",
     "model-context-protocol",
@@ -20,7 +20,12 @@
     "crypto",
     "security",
     "solana-token",
-    "autocat"
+    "autocat",
+    "scoop",
+    "homebrew",
+    "windows",
+    "terminal",
+    "cli"
   ],
   "license": "MIT",
   "author": "AutoCat <autocatsol.com>",
@@ -34,11 +39,13 @@
   },
   "type": "module",
   "bin": {
+    "autocat-scan": "bin/autocat-scan.js",
     "autocat-mcp": "index.js"
   },
   "main": "index.js",
   "files": [
     "index.js",
+    "bin/",
     "lib/",
     "data/",
     ".mcp.json",
@@ -53,6 +60,7 @@
     "test": "node --test test/*.test.js",
     "test:offline": "node --test test/offline.test.js",
     "test:live": "node --test test/stdio.test.js",
-    "pipe:bonk": "node test/pipe.js BONK"
+    "pipe:bonk": "node test/pipe.js BONK",
+    "scan": "node bin/autocat-scan.js"
   }
 }
