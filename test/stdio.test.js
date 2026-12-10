@@ -9,6 +9,10 @@ import { handshake, startServer, textOf } from './helpers.js';
 
 const BONK = 'DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263';
 
+// A ticker neither Jupiter nor DexScreener knows: the tool must answer with a tool
+// error instead of crashing, and stay usable afterwards.
+const UNKNOWN_TICKER = 'ZZQQXXNOTATOKEN';
+
 test('scan_solana_token resolves BONK and returns live market + safety data', { timeout: 120000 }, async () => {
   const server = startServer();
   try {
@@ -75,7 +79,7 @@ test('an unknown ticker fails as a tool error, not a crash', { timeout: 60000 },
     await handshake(server);
     const call = await server.request('tools/call', {
       name: 'scan_solana_token',
-      arguments: { token: 'ZZQQXXNOTATOKEN' },
+      arguments: { token: UNKNOWN_TICKER },
     });
     assert.equal(call.result.isError, true);
     assert.match(textOf(call), /No Solana token found/);
