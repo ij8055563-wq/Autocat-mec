@@ -18,6 +18,7 @@ anything.
 [![license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![site](https://img.shields.io/badge/autocatsol.com-176%20free%20tools-9945FF)](https://autocatsol.com/ai.html)
 [![mcp](https://img.shields.io/badge/MCP-2025--06--18%20%C2%B7%20stdio-8A2BE2)](https://modelcontextprotocol.io)
+[![AllMCPs Verified](https://allmcps.com/api/badge/autocat-mcp)](https://allmcps.com/mcp/autocat-mcp?verify=b3fbe866-391f-45ba-855d-d143df059e2f)
 
 ```
 Bonk  [Jupiter-verified]
